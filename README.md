@@ -83,6 +83,14 @@ The `mint` call only succeeds from the owner principal recorded at deploy
 time — calls from anyone else fail with `"Unauthorized: … is not the token
 owner"`.
 
+## Units
+
+All amounts (`mint`, `burn`, `transfer`, balances) are in the smallest
+unit — base units, not whole tokens. `decimals` is display metadata
+only; the ledger never scales amounts. With `decimals: 8`, minting
+`1000` gives `1000` base units, i.e. `0.00001` DMT. Clients divide by
+`10 ^ decimals` when showing whole tokens.
+
 ## API
 
 | Method | Kind | Args | Returns |
