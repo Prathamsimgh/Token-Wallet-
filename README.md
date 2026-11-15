@@ -29,6 +29,13 @@ rules are unit-testable on the host with `cargo test`. `src/lib.rs` is the
 thin canister glue: stable-memory load/save plus the `init`/`update`/`query`
 entry points.
 
+## Prerequisites
+
+- Rust stable toolchain () with the  target
+  for canister builds.
+- DFINITY SDK () for local deployment —  runs a local replica,
+  so no mainnet cycles are needed to try it out.
+
 ## Build & test
 
 ```sh
