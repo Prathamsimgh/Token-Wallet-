@@ -31,9 +31,9 @@ entry points.
 
 ## Prerequisites
 
-- Rust stable toolchain () with the  target
+- Rust stable toolchain (`rustup`) with the `wasm32-unknown-unknown` target
   for canister builds.
-- DFINITY SDK () for local deployment —  runs a local replica,
+- DFINITY SDK (`dfx`) for local deployment — `dfx start` runs a local replica,
   so no mainnet cycles are needed to try it out.
 
 ## Build & test
