@@ -50,6 +50,11 @@ cargo build --target wasm32-unknown-unknown --release
 
 ## Deploy
 
+```sh
+dfx start --background
+dfx deploy token_wallet --argument '( "Demo Token", "DMT", 8, principal "<OWNER_PRINCIPAL>" )'
+```
+
 ## Tests
 
 `cargo test` runs the unit tests in `src/ledger.rs` (pure ledger logic,
@@ -64,11 +69,6 @@ no canister needed):
 | `burn_by_holder_and_owner` | burn works for the holder and for the owner |
 | `unknown_accounts_read_zero` | `balance_of` returns `0` for accounts that never existed |
 | `metadata_roundtrip` | name, symbol, decimals, and owner survive a round trip |
-
-```sh
-dfx start --background
-dfx deploy token_wallet --argument '( "Demo Token", "DMT", 8, principal "<OWNER_PRINCIPAL>" )'
-```
 
 ## Upgrades
 
