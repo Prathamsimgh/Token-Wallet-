@@ -140,3 +140,11 @@ Error cases use descriptive messages: `"Unauthorized: … is not the token owner
 - `mint`/`burn`/`transfer` are fully synchronous: there is no `await` between
   the balance check and the balance write, so each update call executes
   atomically and no interleaving message can observe a half-applied transfer.
+
+## Invariants
+
+- `total_supply` always equals the sum of all account balances: `mint`
+  and `burn` move both by the same amount, and `transfer` only moves
+  balance between accounts, so it never changes the supply.
+- A failed call changes nothing — authorization, balance, and overflow
+  checks all run before any balance is written.
